@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "component": "ionosphere",
+  "origin": "backend/tests/unit/services/test_net_guard.py",
+  "valid_qname_cases": [
+    {
+      "id": "simple_fqdn",
+      "name": "db.corp.example.com",
+      "expect": true
+    },
+    {
+      "id": "trailing_dot",
+      "name": "db.corp.example.com.",
+      "expect": true
+    },
+    {
+      "id": "underscore_srv",
+      "name": "_dmarc.example.com",
+      "expect": true
+    },
+    {
+      "id": "acme_challenge",
+      "name": "_acme-challenge.example.test",
+      "expect": true
+    },
+    {
+      "id": "nul_smuggling",
+      "name": "evil.example\u0000.corp.example.com",
+      "expect": false
+    },
+    {
+      "id": "trailing_newline",
+      "name": "db.corp.example.com\n",
+      "expect": false
+    },
+    {
+      "id": "space_in_label",
+      "name": "bad host.example.com",
+      "expect": false
+    },
+    {
+      "id": "double_dot",
+      "name": "a..example.com",
+      "expect": false
+    },
+    {
+      "id": "empty",
+      "name": "",
+      "expect": false
+    }
+  ],
+  "parse_query_cases": [
+    {
+      "id": "valid_a_query",
+      "packet_hex": "12340100000100000000000002646204636f7270076578616d706c6503636f6d0000010001",
+      "expect_ok": true,
+      "expect_txid": 4660,
+      "expect_name": "db.corp.example.com",
+      "expect_qtype": 1,
+      "expect_qclass": 1,
+      "expect_rd": true
+    },
+    {
+      "id": "truncated_header",
+      "packet_hex": "123401000001",
+      "expect_ok": false
+    },
+    {
+      "id": "response_qr_bit_set",
+      "packet_hex": "1234810000010000000000000178076578616d706c6503636f6d0000010001",
+      "expect_ok": false
+    },
+    {
+      "id": "multi_question_qdcount_2",
+      "packet_hex": "1234010000020000000000000178076578616d706c6503636f6d0000010001",
+      "expect_ok": false
+    },
+    {
+      "id": "nonzero_opcode",
+      "packet_hex": "1234090000010000000000000178076578616d706c6503636f6d0000010001",
+      "expect_ok": false
+    },
+    {
+      "id": "compression_pointer_loop",
+      "packet_hex": "000101000001000000000000c00c00010001",
+      "expect_ok": false
+    },
+    {
+      "id": "reserved_label_type_0x40",
+      "packet_hex": "0001010000010000000000004001610000010001",
+      "expect_ok": false
+    }
+  ]
+}

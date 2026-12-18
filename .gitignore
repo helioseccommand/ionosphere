@@ -1,0 +1,55 @@
+# Build
+/build/
+*.o
+*.a
+*.so
+*.d
+*.out
+
+# Secrets, certs, and private tests
+/.local-test/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+*.der
+core
+core.[0-9]*
+
+# Fuzzing, coverage, and profiling
+/fuzz/artifacts/
+/fuzz/corpus/
+*.lcov
+lcov.info
+/coverage/
+perf.data
+perf.data.old
+flamegraph.svg
+
+# C tooling
+compile_commands.json
+.cache/
+*.gcov
+*.gcda
+*.gcno
+
+# Patches, temp, editor, and OS
+*.orig
+*.rej
+*.tmp
+*.log
+*.pid
+.direnv/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+._*
+Thumbs.db
